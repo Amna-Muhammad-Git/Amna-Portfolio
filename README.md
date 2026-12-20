@@ -6,6 +6,8 @@
 
 Visitors start in a dark room, switch on a lamp, and open a glowing book. Each page turn reveals a new part of the portfolio: projects, education, activities, experience, and contact details.
 
+- Link: https://amna-portfolio-psi.vercel.app/
+
 ## Tech stack
 
 - React and Vite
