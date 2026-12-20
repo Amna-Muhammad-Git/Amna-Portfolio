@@ -611,7 +611,7 @@
 /* Tablet & Portrait Phone adjustments so nothing clips off-screen */
 @media (max-aspect-ratio: 4 / 3) {
   .room-stage {
-    right: -12%;
+    right: -4%;
   }
 
   .hand-cue-text {
@@ -627,7 +627,7 @@
 
 @media (max-width: 600px) {
   .room-stage {
-    right: -14%;
+    right: -4%;
   }
 
   .hand-cue-text {
