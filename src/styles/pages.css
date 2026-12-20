@@ -2032,6 +2032,39 @@
   }
 }
 
+/* Small-screen layout pass: keep page content within the viewport and above navigation. */
+@media (max-width: 640px) {
+  .book-page-content { box-sizing:border-box; padding:56px 8px 92px; }
+  .story-card { box-sizing:border-box; width:calc(100vw - 24px); max-width:none; max-height:calc(100dvh - 170px); overflow-y:auto; overflow-x:hidden; padding:18px; }
+  .projects-page-wrap { width:100%; max-height:calc(100dvh - 190px); overflow-y:auto; overflow-x:hidden; gap:10px; }
+  .projects-grid { grid-template-columns:minmax(0,1fr); }
+  .project-card { min-height:0; padding:16px; }
+  .project-desc { overflow-wrap:anywhere; }
+  .book-page-content--education { padding:0 8px 96px; }
+  .education-page { height:100%; padding:0; }
+  .education-card { width:100%; max-height:calc(100dvh - 170px); padding:18px; }
+  .experience-card { width:100%; max-width:none; max-height:calc(100dvh - 170px); padding:18px; }
+  .experience-card .experience-list { max-height:calc(100dvh - 280px); }
+  .activities-card { width:calc(100vw - 24px); max-width:none; max-height:calc(100dvh - 150px); padding:16px; }
+  .activities-panel-wrap { max-height:calc(100dvh - 320px); }
+  .puzzle-layout { flex-wrap:wrap; gap:12px; }
+  .puzzle-board,.puzzle-tray-col,.puzzle-tray { width:228px; max-width:100%; }
+  .puzzle-board { height:228px; grid-template-columns:repeat(3,70px); grid-template-rows:repeat(3,70px); gap:2px; padding:4px; }
+  .puzzle-cell { width:70px; height:70px; }
+  .puzzle-tray { height:228px; min-height:228px; padding:10px; gap:7px; }
+  .puzzle-tray-piece { width:58px; height:58px; }
+  .book-nav { bottom:max(10px,env(safe-area-inset-bottom,10px)); gap:6px; padding:0 8px; }
+  .book-nav-pill { gap:6px; padding:5px 8px; }
+  .book-nav-btn { padding:8px 12px; font-size:13px; }
+}
+
+@media (max-width: 380px) {
+  .book-nav-btn { padding:7px 9px; }
+  .education-card { padding:14px; }
+  .activities-card { padding:12px; }
+  .project-card { padding:14px; }
+}
+
 @media (max-width: 640px) {
   .projects-grid {
     grid-template-columns: 1fr;
