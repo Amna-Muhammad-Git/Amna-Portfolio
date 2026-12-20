@@ -1,0 +1,834 @@
+/* Book Container & Navigation */
+.book-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--warm-white);
+  font-family: var(--font-body);
+  box-shadow: 0 24px 80px rgba(24, 10, 34, 0.45);
+}
+
+.book-shell button,
+.book-shell a,
+.book-shell .book-nav-btn,
+.book-shell .storybook-btn {
+  font-family: var(--font-body);
+}
+
+.book-page-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.book-page-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.book-page-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.book-page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 249, 245, 0.16) 0%,
+    rgba(74, 42, 74, 0.14) 100%
+  );
+}
+
+.book-page-bg--plain {
+  background: var(--warm-white);
+}
+
+.book-page-bg--plain::after {
+  display: none;
+}
+
+/* Soft storybook vignette frame around edges */
+.book-page-inner-frame {
+  position: absolute;
+  inset: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 40px rgba(255, 250, 245, 0.15);
+}
+
+.book-page-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 28px 98px;
+}
+
+.book-page-content--fullscreen {
+  padding: 0;
+  overflow: hidden;
+}
+
+.book-page-content--education {
+  box-sizing: border-box;
+  padding: 0 28px 110px;
+  overflow: hidden;
+}
+
+/* Bottom Navigation Bar */
+.book-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(18px, env(safe-area-inset-bottom, 16px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.book-nav-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 250, 246, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 30px rgba(74, 42, 74, 0.18),
+    0 2px 8px rgba(74, 42, 74, 0.08);
+}
+
+.book-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--rose-pink);
+  color: var(--plum-dark);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+  white-space: nowrap;
+}
+
+.book-nav-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.book-nav-btn:hover:not(:disabled) {
+  background: #f9c4db;
+  transform: translateY(-1px);
+}
+
+.book-nav-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.book-nav-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  background: rgba(217, 194, 240, 0.45);
+}
+
+.book-nav-btn--close {
+  background: rgba(255, 240, 246, 0.96);
+  border: 1px solid rgba(201, 106, 156, 0.35);
+}
+
+.book-nav-btn--close:hover:not(:disabled) {
+  background: #fde2ee;
+}
+
+.book-nav-counter {
+  min-width: 58px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--plum);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* First-page "Turn the page →" hint */
+.turn-page-hint {
+  position: fixed;
+  right: max(28px, env(safe-area-inset-right, 20px));
+  bottom: max(84px, calc(env(safe-area-inset-bottom, 16px) + 68px));
+  z-index: 62;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 250, 246, 0.92);
+  border: 1.5px solid rgba(255, 217, 138, 0.85);
+  color: var(--plum-dark);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px rgba(74, 42, 74, 0.16),
+    0 0 14px rgba(255, 217, 138, 0.55);
+  pointer-events: none;
+  animation: nudgeRight 1.3s ease-in-out infinite;
+}
+
+/* Draggable Pink Ribbon Bookmark */
+.bookmark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 68;
+}
+
+.bookmark-handle {
+  position: absolute;
+  top: 0;
+  right: clamp(24px, 6vw, 72px);
+  width: 44px;
+  height: 120px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 42, 74, 0.28));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bookmark-handle:active {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 20px rgba(74, 42, 74, 0.34));
+}
+
+.bookmark-handle:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 8px var(--rose-deep));
+  border-radius: 8px;
+}
+
+.bookmark-tooltip {
+  position: absolute;
+  top: 10px;
+  right: 54px;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--plum-dark);
+  color: #fff9f2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 16px rgba(38, 18, 42, 0.3);
+  pointer-events: none;
+}
+
+/* ===================================================
+   Page 0 Garden Scene Animations (Fireflies, Lanterns,
+   Sparkles, Blooming Flowers & Drifting Petals)
+   =================================================== */
+.garden-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Breeze-swaying hanging lanterns */
+.garden-lantern-pendulum {
+  position: absolute;
+  transform-origin: top center;
+  animation: lanternSway 4.8s ease-in-out infinite;
+}
+
+.garden-lantern-cord {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: rgba(90, 56, 62, 0.35);
+  margin: 0 auto;
+}
+
+.garden-lantern-glow {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 178, 0.72) 0%,
+    rgba(255, 204, 128, 0.34) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: lanternFlicker 3.2s ease-in-out infinite;
+}
+
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.8deg);
+  }
+}
+
+@keyframes lanternFlicker {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -40%) scale(0.92);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1.1);
+  }
+  70% {
+    opacity: 0.78;
+    transform: translate(-50%, -40%) scale(0.98);
+  }
+}
+
+.garden-ground-glow {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 170, 0.65) 0%,
+    rgba(255, 196, 126, 0.28) 46%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  animation: groundLanternPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes groundLanternPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+/* Softly blooming flowers */
+.garden-flower-bloom {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: flowerBloom 5.4s ease-in-out infinite;
+}
+
+.garden-bloom-svg {
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 232, 0.65));
+}
+
+@keyframes flowerBloom {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.76) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.18) rotate(14deg);
+    opacity: 0.92;
+  }
+}
+
+/* Sparkling stars going bright and low */
+.garden-sparkle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fffef2;
+  filter: drop-shadow(0 0 6px rgba(255, 232, 160, 0.95));
+  animation: gardenSparkleTwinkle 3s ease-in-out infinite;
+}
+
+.garden-sparkle--dot {
+  border-radius: 50%;
+  background: #fff9db;
+  box-shadow: 0 0 8px rgba(255, 224, 138, 0.95);
+}
+
+@keyframes gardenSparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3) rotate(16deg);
+  }
+}
+
+/* Moving glowing fireflies */
+.garden-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffde8 0%,
+    #ffe58f 42%,
+    rgba(255, 215, 118, 0) 76%
+  );
+  box-shadow: 0 0 12px 3px rgba(255, 228, 130, 0.65);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.garden-firefly--a {
+  animation-name: fireflyDriftA;
+}
+
+.garden-firefly--b {
+  animation-name: fireflyDriftB;
+}
+
+.garden-firefly--c {
+  animation-name: fireflyDriftC;
+}
+
+@keyframes fireflyDriftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.28;
+  }
+  25% {
+    transform: translate(26px, -22px) scale(1.25);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(52px, 6px) scale(0.9);
+    opacity: 0.45;
+  }
+  80% {
+    transform: translate(18px, 24px) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+@keyframes fireflyDriftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translate(-30px, -18px) scale(1.3);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-14px, 28px) scale(0.75);
+    opacity: 0.25;
+  }
+  85% {
+    transform: translate(20px, 10px) scale(1.15);
+    opacity: 0.92;
+  }
+}
+
+@keyframes fireflyDriftC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.75);
+    opacity: 0.22;
+  }
+  35% {
+    transform: translate(22px, 20px) scale(1.22);
+    opacity: 0.98;
+  }
+  60% {
+    transform: translate(-24px, 8px) scale(0.88);
+    opacity: 0.48;
+  }
+  82% {
+    transform: translate(-8px, -26px) scale(1.26);
+    opacity: 1;
+  }
+}
+
+/* Soft blossom petals floating down in the breeze */
+.garden-petal {
+  position: absolute;
+  border-radius: 80% 0 80% 20%;
+  background: linear-gradient(135deg, #ffe6f0 0%, #f7b6d2 100%);
+  opacity: 0.72;
+  box-shadow: 0 2px 6px rgba(201, 106, 156, 0.18);
+  animation: petalFall 13s linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(-42px, 52vh) rotate(165deg);
+    opacity: 0.7;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(18px, 106vh) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive Book Adjustments */
+@media (max-width: 768px) {
+  .book-page-inner-frame {
+    inset: 6px;
+    border-radius: 16px;
+  }
+
+  .book-page-content {
+    padding: 64px 16px 90px;
+  }
+
+  .book-nav-btn {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .bookmark-handle {
+    right: 16px;
+  }
+
+  .turn-page-hint {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: max(76px, calc(env(safe-area-inset-bottom, 12px) + 64px));
+    animation: nudgeDown 1.3s ease-in-out infinite;
+  }
+}
+
+/* ===================================================
+   Page 1 Forest Scene Animations (Canopy Blooms,
+   Falling Leaves & Drifting Light Motes)
+   =================================================== */
+.forest-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.forest-canopy-bloom {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: canopyBloomPulse 5.8s ease-in-out infinite;
+}
+
+@keyframes canopyBloomPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0.95;
+  }
+}
+
+.forest-falling-leaf {
+  position: absolute;
+  border-radius: 85% 0 85% 20%;
+  opacity: 0.85;
+  box-shadow: 0 2px 6px rgba(107, 58, 94, 0.22);
+  animation: forestLeafFall 12.5s linear infinite;
+}
+
+@keyframes forestLeafFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(-48px, 52vh) rotate(175deg);
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(22px, 108vh) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+.forest-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffdf0 0%,
+    #ffe599 48%,
+    rgba(255, 224, 150, 0) 76%
+  );
+  box-shadow: 0 0 10px 2px rgba(255, 226, 138, 0.55);
+  animation: forestMoteFloat 8.5s ease-in-out infinite;
+}
+
+@keyframes forestMoteFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.82);
+    opacity: 0.35;
+  }
+  35% {
+    transform: translate(22px, -24px) scale(1.22);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate(-18px, 14px) scale(0.9);
+    opacity: 0.55;
+  }
+}
+
+/* ===================================================
+   Reusable Scene Overlays (Village, Moonlit, Desk)
+   =================================================== */
+.scene-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.scene-cloud-band {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 250, 248, 0.24) 0%,
+    rgba(247, 224, 240, 0.12) 45%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  animation: cloudDriftSlow 28s linear infinite;
+}
+
+.scene-cloud-band--1 {
+  top: 6%;
+  left: -25%;
+  width: 42%;
+  height: 16%;
+}
+
+.scene-cloud-band--2 {
+  top: 16%;
+  left: -35%;
+  width: 38%;
+  height: 14%;
+  animation-duration: 36s;
+  animation-delay: -14s;
+}
+
+.scene-cloud-band--3 {
+  top: 14%;
+  left: -30%;
+  width: 34%;
+  height: 13%;
+  animation-duration: 32s;
+  animation-delay: -9s;
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+.scene-falling-leaf {
+  position: absolute;
+  border-radius: 85% 0 85% 20%;
+  opacity: 0.78;
+  animation: forestLeafFall 13s linear infinite;
+}
+
+.scene-lantern-pulse {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 175, 0.56) 0%,
+    rgba(255, 200, 128, 0.24) 48%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  animation: lanternPulseSoft 3s ease-in-out infinite;
+}
+
+@keyframes lanternPulseSoft {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.scene-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fffef2;
+  filter: drop-shadow(0 0 5px rgba(255, 244, 198, 0.92));
+  animation: gardenSparkleTwinkle 3s ease-in-out infinite;
+}
+
+.scene-firefly {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffde8 0%, #ffe58f 48%, transparent 78%);
+  box-shadow: 0 0 10px 2px rgba(255, 224, 130, 0.6);
+  animation: forestMoteFloat 9s ease-in-out infinite;
+}
+
+.scene-desk-beam {
+  position: absolute;
+  left: 6%;
+  top: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 236, 196, 0.16) 0%,
+    rgba(255, 212, 224, 0.08) 45%,
+    transparent 75%
+  );
+  animation: deskBeamSway 7s ease-in-out infinite;
+}
+
+@keyframes deskBeamSway {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(12px);
+  }
+}
+
+.scene-flower-glow {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 196, 220, 0.34) 0%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: canopyBloomPulse 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-page-hint,
+  .garden-lantern-pendulum,
+  .garden-lantern-glow,
+  .garden-ground-glow,
+  .garden-flower-bloom,
+  .garden-sparkle,
+  .garden-firefly,
+  .garden-petal,
+  .forest-canopy-bloom,
+  .forest-falling-leaf,
+  .forest-mote,
+  .scene-cloud-band,
+  .scene-falling-leaf,
+  .scene-lantern-pulse,
+  .scene-star,
+  .scene-firefly,
+  .scene-desk-beam,
+  .scene-flower-glow {
+    animation: none !important;
+  }
+}

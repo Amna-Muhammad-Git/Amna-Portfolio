@@ -1,0 +1,660 @@
+/* Room Screen (Dark -> Lit -> Opening Crossfade) */
+.room-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0914;
+  user-select: none;
+}
+
+/*
+ * Stage keeps the exact 16:9 composition of image-06 / image-05.
+ * On landscape 16:9 it fills 100% x 100% identically.
+ * On narrow portrait screens it anchors to the right so the lamp & book
+ * stay visible and percentage hotspots stay locked precisely to the art.
+ */
+.room-stage {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  aspect-ratio: 16 / 9;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.room-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  will-change: filter, opacity;
+}
+
+.room-bg-layer--dark {
+  transition: filter 1.45s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 1s ease;
+}
+
+/* Deep nighttime darkness before lamp switches on */
+.room-bg-layer--is-dark {
+  filter: brightness(0.16) saturate(0.55) contrast(1.06);
+}
+
+/* Bright, rich, deeper colors once lamp lights the room */
+.room-bg-layer--is-lit {
+  filter: brightness(1.02) saturate(1.24) contrast(1.08);
+}
+
+.room-bg-layer--open {
+  transition: opacity 1s ease;
+}
+
+/*
+ * Seamless soft darkness veil centered around the lamp (no oval edges!).
+ * Lets the lamp shade & table edge peek through subtly in low dim light
+ * while keeping the window and corners very dark.
+ */
+.room-dark-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(ellipse 24% 34% at 90.2% 63.5%,
+      rgba(255, 224, 175, 0.08) 0%,
+      rgba(12, 8, 22, 0.26) 38%,
+      rgba(10, 6, 18, 0.56) 72%,
+      rgba(7, 4, 13, 0.72) 100%);
+  opacity: 1;
+  transition: opacity 1.4s ease;
+}
+
+.room-dark-shade--off {
+  opacity: 0;
+}
+
+/* Broad soft warm halo radiating naturally around the lamp once switched on */
+.room-lamp-halo {
+  position: absolute;
+  left: 62%;
+  top: 24%;
+  width: 56%;
+  height: 82%;
+  pointer-events: none;
+  z-index: 7;
+  background: radial-gradient(ellipse at 50% 48%,
+      rgba(255, 214, 132, 0.26) 0%,
+      rgba(255, 176, 198, 0.1) 38%,
+      transparent 70%);
+  mix-blend-mode: soft-light;
+}
+
+/* Transparent clickable area over the whole lamp shade & base (no visible box/oval) */
+.lamp-hotspot {
+  position: absolute;
+  left: 84%;
+  top: 50%;
+  width: 12.5%;
+  height: 34%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: 36% 36% 24% 24%;
+  cursor: pointer;
+  z-index: 15;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-hotspot:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.lamp-hotspot:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 250, 240, 0.8),
+    0 0 18px rgba(255, 217, 138, 0.55);
+}
+
+/*
+ * Pull-chain rope starts inside the shade and spans to the knob center.
+ */
+.lamp-rope-anchor {
+  position: absolute;
+  left: 93.8%;
+  top: 67.1%;
+  height: 3.9%;
+  width: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.lamp-rope-line {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 2.2px;
+  height: 100%;
+  margin-left: -1.1px;
+  transform-origin: top center;
+  background: repeating-linear-gradient(to bottom,
+      rgba(168, 145, 119, 0.38) 0px,
+      rgba(168, 145, 119, 0.38) 2px,
+      transparent 2px,
+      transparent 4.5px);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: opacity 0.6s ease, background 0.6s ease;
+}
+
+.lamp-rope-line--lit {
+  background: repeating-linear-gradient(to bottom,
+      rgba(112, 71, 45, 0.82) 0px,
+      rgba(112, 71, 45, 0.82) 2px,
+      transparent 2px,
+      transparent 4.5px);
+}
+
+/*
+ * Pull-chain knob button right at the tip of the rope (top: 100% -> 71.8%).
+ * Hollow thin circle outline is soft & light in the dark room, and darkens
+ * into crisp warm plum/bronze ink when the lamp lights up.
+ */
+.lamp-knob-btn {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -11px;
+  margin-top: -11px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.9s ease, box-shadow 0.9s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-knob-btn:hover {
+  border-color: rgba(255, 248, 228, 0.6);
+}
+
+.lamp-knob-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 5px rgba(255, 217, 138, 0.85);
+}
+
+/* Clean delicate hollow circle outline hugging the knob */
+.lamp-knob-btn--outline {
+  border-color: rgba(255, 248, 228, 0.86);
+  box-shadow: 0 0 8px rgba(255, 228, 168, 0.28);
+  animation: knobOutlinePulse 2.4s ease-in-out infinite;
+}
+
+/* When lamp turns ON, the circle outline & bead darken smoothly to match the bright room */
+.lamp-knob-btn--lit {
+  border-color: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+.lamp-knob-btn--lit:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.lamp-knob-bead {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: rgba(232, 208, 172, 0.65);
+  border: 1px solid rgba(110, 80, 52, 0.48);
+  pointer-events: none;
+  transition: background-color 0.9s ease, border-color 0.9s ease;
+}
+
+.lamp-knob-btn--lit .lamp-knob-bead {
+  background: #7b4e2d;
+  border-color: #3f2212;
+}
+
+@keyframes knobOutlinePulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/*
+ * Window Atmospheric Effects:
+ * Sparkling stars, gentle moon glow, drifting night wind wisps, and swaying sheer curtain.
+ */
+.window-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  transition: opacity 0.9s ease;
+}
+
+.window-fx-layer--open-room {
+  opacity: 0.75;
+}
+
+
+.window-moon-glow {
+  position: absolute;
+  left: 22.8%;
+  top: 25.0%;
+  width: 11%;
+  padding-bottom: 11%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 245, 200, 0.38) 0%,
+      rgba(220, 205, 255, 0.14) 45%,
+      transparent 72%);
+  animation: moonPulse 4.6s ease-in-out infinite;
+  transition: opacity 1.2s ease;
+}
+
+.window-moon-glow--lit {
+  opacity: 0.85;
+}
+
+@keyframes moonPulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.94);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.window-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  opacity: 0.72;
+  transition: opacity 1.2s ease;
+}
+
+.window-stars--lit {
+  opacity: 1;
+}
+
+.twinkle-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fffef2;
+  filter: drop-shadow(0 0 5px rgba(255, 245, 204, 0.95));
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.twinkle-star--dot {
+  border-radius: 50%;
+  background: #fffdf5;
+  box-shadow: 0 0 6px rgba(255, 245, 204, 0.9);
+}
+
+@keyframes starTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(0.62) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.22) rotate(12deg);
+  }
+}
+
+/* Soft curved night wind ribbons gliding across the window */
+.window-wind-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  opacity: 0.45;
+  transition: opacity 1.2s ease;
+}
+
+.window-wind-svg--lit {
+  opacity: 0.65;
+}
+
+.wind-streak {
+  stroke-dasharray: 85 260;
+  stroke-dashoffset: 345;
+  animation: windDrift 7.5s linear infinite;
+}
+
+.wind-streak--2 {
+  stroke-dasharray: 65 280;
+  animation-duration: 9.2s;
+  animation-delay: -3.2s;
+}
+
+.wind-streak--3 {
+  stroke-dasharray: 72 270;
+  animation-duration: 8.4s;
+  animation-delay: -5.4s;
+}
+
+@keyframes windDrift {
+  0% {
+    stroke-dashoffset: 345;
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.85;
+  }
+
+  78% {
+    opacity: 0.7;
+  }
+
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+/* Feathered painted curtain gently billowing in the night breeze */
+.window-curtain-sway {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  z-index: 9;
+  pointer-events: none;
+  transform-origin: 2% 0%;
+  filter: brightness(0.16) saturate(0.55) contrast(1.06);
+  transition: filter 1.45s cubic-bezier(0.22, 0.85, 0.25, 1);
+  animation: curtainBreeze 6.8s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.window-curtain-sway--lit {
+  filter: brightness(1.02) saturate(1.24) contrast(1.08);
+}
+
+@keyframes curtainBreeze {
+
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg) translateX(0px);
+  }
+
+  38% {
+    transform: rotate(-1.05deg) skewX(1.9deg) translateX(5px);
+  }
+
+  72% {
+    transform: rotate(-0.35deg) skewX(0.6deg) translateX(1.5px);
+  }
+}
+
+/*
+ * "Portfolio" stamped directly onto the closed pink book cover.
+ * Uses exact affine matrix computed from the four cover corners on image-06.jpeg:
+ * center (78.10%, 78.13%), baseline along front edge (-18.3 deg), slant along spine (+21.8 deg).
+ */
+.book-cover-label {
+  position: absolute;
+  left: 78.1%;
+  top: 78.4%;
+  pointer-events: none;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) matrix(0.95, -0.31, 0.93, 0.37, 0, 0);
+  white-space: nowrap;
+}
+
+.book-cover-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.12vw, 19px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #3d1633;
+  transition: opacity 1.4s ease, color 1.4s ease, text-shadow 1.4s ease;
+}
+
+/* Faintly visible in the dark room — already exists on the book */
+.book-cover-label--dark .book-cover-title {
+  opacity: 0.28;
+  color: #4b2842;
+  text-shadow: none;
+}
+
+/* Darkens and sharpens richly when the lamp lights the room */
+.book-cover-label--lit .book-cover-title {
+  opacity: 0.96;
+  color: #33102b;
+  text-shadow: 0 1px 0 rgba(255, 225, 236, 0.35);
+}
+
+/*
+ * Hand-drawn floating cue (no pill box, styled like reference image 2).
+ * Locked directly to the 16:9 room stage so the curved arrow tip ALWAYS
+ * points straight to the pull-chain switch button at (93.8%, 71.8%).
+ */
+.hand-cue-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hand-cue-text {
+  position: absolute;
+  left: 69.5%;
+  top: 41.5%;
+  transform: rotate(-7deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Amatic SC', var(--font-body);
+  font-size: clamp(24px, 3.2vw, 50px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 251, 245, 0.95);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.hand-cue-arrow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+}
+
+.hand-cue-arrow-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrowFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-3px, 3px);
+  }
+}
+
+/* Hand-drawn "OPEN THE BOOK" cue + clickable book hotspot (when lamp is ON) */
+.open-book-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.open-book-text-btn {
+  position: absolute;
+  left: 56%;
+  top: 49%;
+  transform: rotate(-6deg);
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Amatic SC', var(--font-body);
+  font-size: clamp(26px, 3.2vw, 50px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.07em;
+  color: rgba(255, 251, 245, 0.95);
+  text-shadow: 0 2px 12px rgba(42, 20, 48, 0.68);
+  transition: transform 0.2s ease;
+}
+
+.open-book-text-btn:hover {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.open-book-arrow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(42, 20, 48, 0.62));
+}
+
+.book-hotspot {
+  position: absolute;
+  left: 70%;
+  top: 73%;
+  width: 16%;
+  height: 13%;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.book-hotspot:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 5px rgba(201, 106, 156, 0.85);
+}
+
+/* Tablet & Portrait Phone adjustments so nothing clips off-screen */
+@media (max-aspect-ratio: 4 / 3) {
+  .room-stage {
+    right: -12%;
+  }
+
+  .hand-cue-text {
+    left: 69%;
+    top: 41%;
+    font-size: clamp(24px, 3.8vh, 42px);
+  }
+
+  .book-cover-title {
+    font-size: clamp(11px, 2.2vh, 20px);
+  }
+}
+
+@media (max-width: 600px) {
+  .room-stage {
+    right: -14%;
+  }
+
+  .hand-cue-text {
+    left: 68%;
+    top: 41%;
+    font-size: clamp(22px, 3.6vh, 34px);
+  }
+
+  .room-open-cta {
+    bottom: max(10%, env(safe-area-inset-bottom, 22px));
+    width: calc(100% - 32px);
+  }
+
+  .room-open-cta .storybook-btn {
+    font-size: 16px;
+    padding: 13px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lamp-knob-btn--outline,
+  .hand-cue-arrow-group,
+  .window-moon-glow,
+  .twinkle-star,
+  .wind-streak,
+  .window-curtain-sway {
+    animation: none !important;
+  }
+}

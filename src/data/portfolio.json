@@ -1,0 +1,206 @@
+{
+  "name": "Amna Muhammad",
+  "title": "AI Software Engineer",
+  "siteTitle": "Amna Muhammad · Portfolio",
+  "cvUrl": "./assets/Amna_Muhammad_CV.pdf",
+  "downloadCvLabel": "Download CV",
+  "room": {
+    "coverTitle": "Portfolio",
+    "lampCue": "Click to switch on",
+    "lampAriaLabel": "Switch on the bedside lamp",
+    "openBookCue": "Open the book, please",
+    "turnPageHint": "Turn the page →"
+  },
+  "greeting": {
+    "heading": "Welcome",
+    "body": "Hi, I’m Amna Muhammad. I’m a software engineer with expertise in designing backend systems, payment gateways, blockchain, and agentic AI flows. Alongside that, I’ve worked across machine learning and deep learning, and since my creative side loves storytelling, I really enjoy animations and UI/UX as well."
+  },
+  "about": {
+    "heading": "About me",
+    "body": "I'm an AI Software Engineer and undergraduate at NED University, Karachi. I work on LLMs, RAG, and voice AI agents, and I've built backends with FastAPI, React frontends, and payment integrations. Right now I'm a research assistant on a scam-detection project using transformer models.",
+    "avatarAlt": "Faceless watercolor portrait avatar representing Amna Muhammad"
+  },
+  "projectsHeading": "Projects",
+  "projects": [
+    {
+      "id": "on-the-horizon",
+      "title": "OnTheHorizon",
+      "description": "A premium, dark-mode savings dashboard that turns abstract financial goals into vivid imagery. As contributions grow, the picture gets clearer, with CSS filters tied to real progress. Goals, plans, and photos are stored locally in the browser.",
+      "tags": ["React", "Vite", "Tailwind CSS", "Canvas API"],
+      "githubUrl": "https://github.com/Amna-Muhammad-Git/OntheHorizon",
+      "reportUrl": null
+    },
+    {
+      "id": "lean-vs-test",
+      "title": "LeanVSTest",
+      "description": "Can a formal proof catch bugs that ordinary tests miss? This research project checks the same bank account with Lean proofs and Python tests.",
+      "tags": ["Lean", "Python", "Formal Verification", "Research"],
+      "githubUrl": "https://github.com/Amna-Muhammad-Git/LeanVSTest",
+      "reportUrl": "https://docs.google.com/document/d/12TH_sG5cmulpzyiiEHLDwOAsrj1Gsr6c_HzZMSCSws8/edit?tab=t.0"
+    },
+    {
+      "id": "ai-study-partner",
+      "title": "AI Study Partner",
+      "description": "An AI-powered web platform that turns uploaded PDFs into summaries, quizzes, flashcards, and Q&A, organized within collaborative study rooms. A RAG pipeline keeps every answer grounded in your own documents.",
+      "tags": ["FastAPI", "React", "RAG", "ChromaDB"],
+      "githubUrl": "https://github.com/Amna-Muhammad-Git/AI_Study-Partner",
+      "reportUrl": null
+    }
+  ],
+  "projectsFooter": {
+    "text": "Want to see more? Visit my GitHub",
+    "url": "https://github.com/Amna-Muhammad-Git"
+  },
+  "activities": {
+    "heading": "Activities",
+    "puzzleTab": "Solve the puzzle",
+    "riddlesTab": "Riddles",
+    "puzzleSubtitle": "Put the picture back together. Drag each piece into its place.",
+    "puzzleCompleteTitle": "You found the whole picture.",
+    "puzzleCompleteCaption": "Ready to see my projects? Turn the page.",
+    "shuffleLabel": "Shuffle",
+    "playAgainLabel": "Shuffle to play again",
+    "riddlesSubtitle": "Three riddles. Choose an answer, then see if you're right.",
+    "revealLabel": "Reveal answer",
+    "nextRiddleLabel": "Next riddle",
+    "seeStarsLabel": "See my stars",
+    "startAgainLabel": "Start again"
+  },
+  "riddles": [
+    {
+      "id": "pencil-lead",
+      "title": "Riddle 1: The Locked Lead",
+      "question": "I am taken from a mine and locked in a wooden case. I am never set free, yet nearly everyone uses me. What am I?",
+      "choices": ["Coal", "Pencil lead (graphite)", "Gold", "Salt"],
+      "answer": "Pencil lead (graphite)"
+    },
+    {
+      "id": "stamp",
+      "title": "Riddle 2: The Corner Traveler",
+      "question": "I can travel around the world while staying in a corner. What am I?",
+      "choices": ["A ship", "A letter", "A stamp", "A shadow"],
+      "answer": "A stamp"
+    },
+    {
+      "id": "coffin",
+      "title": "Riddle 3: The Last Journey",
+      "question": "The one who makes me does not need me. The one who buys me will never use me. The one who uses me will never know. What am I?",
+      "choices": ["A map", "A bridge", "A coffin", "A shadow"],
+      "answer": "A coffin"
+    }
+  ],
+  "experience": {
+    "heading": "Experience",
+    "items": [
+      {
+        "title": "Co-Founder",
+        "company": "Magitly",
+        "location": "Karachi, Pakistan",
+        "dates": "Oct 2026 – Present",
+        "isCurrent": false,
+        "placeholder": false,
+        "bullets": [
+          "Co-founded Magitly, a developer-tools startup.",
+          "Working on product, engineering, and early customer development as the company moves toward its beta."
+        ],
+        "link": { "label": "Visit Magitly", "url": "https://www.magitly.site/" }
+      },
+      {
+        "title": "Undergraduate Applied Research Assistant",
+        "company": "NED University of Engineering and Technology",
+        "location": "Karachi, Pakistan",
+        "dates": "Jul 2026 – Dec 2026",
+        "isCurrent": false,
+        "placeholder": false,
+        "bullets": [
+          "Contributed to an HEC NRPU-funded project on long-running scam detection and prevention, exploring cybersecurity and cyberpsychology, including trust-building, impersonation, fear, urgency, social engineering, and how these factors affect victims' decision-making and susceptibility to fraud.",
+          "Applied traditional machine learning, NLP, and large language models to identify scam patterns, classify fraudulent conversations, and detect manipulation tactics.",
+          "Built and curated multimodal datasets covering text, images, audio, and video for training and evaluating scam detection models; experimented with locally deployed large language models through prompt engineering, fine-tuning, and model evaluation."
+        ]
+      },
+      {
+        "title": "AI Software Engineer Intern",
+        "company": "Wortholic",
+        "location": "Rawalpindi, Pakistan",
+        "dates": "Feb 2026 – Mar 2026",
+        "isCurrent": false,
+        "placeholder": false,
+        "bullets": [
+          "Developed full-stack web applications, covering responsive frontend interfaces, backend services, and REST API development.",
+          "Integrated frontend components with backend APIs and services, including database connectivity and backend integrations.",
+          "Designed and implemented automation workflows, and tested endpoints for request and response handling, integration, and feature validation.",
+          "Assisted with application testing and identified functional issues during development."
+        ]
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education",
+    "institution": "NED University of Engineering & Technology",
+    "degree": "B.E. in Software Engineering",
+    "location": "Karachi, Pakistan",
+    "dates": "Aug 2024 – Present",
+    "courseworkLabel": "Relevant coursework",
+    "coursework": [
+      "Software Construction & Development",
+      "Design and Analysis of Algorithms",
+      "Data Structure Algorithms & Applications",
+      "Object Oriented Concepts & Programming",
+      "Computer Architecture and Logic Design",
+      "Operating Systems",
+      "Computer Communication Networks"
+    ]
+  },
+  "skillsPage": {
+    "heading": "Skills",
+    "subtitle": "Tap a mushroom to see what grows here.",
+    "closeLabel": "Close",
+    "completionMessage": "You've walked the whole forest path. Turn the page to see what's next.",
+    "skipLabel": "Skip to the next page."
+  },
+  "skills": [
+    {
+      "id": "frontend",
+      "heading": "Front End",
+      "items": ["React.js", "Tailwind CSS", "HTML", "CSS"]
+    },
+    {
+      "id": "backend",
+      "heading": "Back End",
+      "items": ["FastAPI", "Flask", "Node.js", "Express.js", "REST API Design", "Python", "C++", "C#"]
+    },
+    {
+      "id": "databases",
+      "heading": "Databases",
+      "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis"]
+    },
+    {
+      "id": "ai-ml",
+      "heading": "AI and Machine Learning",
+      "items": ["PyTorch", "Transformers (Hugging Face)", "Scikit-learn", "NumPy", "Pandas", "NLP", "LLMs", "RAG", "Prompt Engineering", "Agentic AI", "DistilBERT", "RoBERTa", "DeBERTa-v3", "BERT", "Llama", "Qwen", "Mistral"]
+    },
+    {
+      "id": "llm-tooling",
+      "heading": "LLM and Agent Tooling",
+      "items": ["OpenAI API", "Groq API", "ChromaDB", "Embeddings", "Knowledge Graphs", "OpenClaw", "n8n"]
+    },
+    {
+      "id": "cloud-payments",
+      "heading": "Cloud, DevOps and Payments",
+      "items": ["AWS EC2", "Alibaba Cloud ECS", "Docker", "Linux", "Git", "GitHub Actions", "Nginx", "Self-Hosted AI Infrastructure", "Payment API Integration (Rapid Gateway)", "Blockchain-backed Verification"]
+    }
+  ],
+  "social": {
+    "heading": "Let's connect",
+    "subtitle": "Thank you for reading my little book. I'd love to hear from you.",
+    "closeBookLabel": "Close the book",
+    "email": "mohammadamna54@gmail.com",
+    "linkedin": "https://linkedin.com/in/amna-muhammad123",
+    "github": "https://github.com/Amna-Muhammad-Git"
+  },
+  "navigation": {
+    "back": "← Back",
+    "next": "Next →",
+    "bookmarkTooltip": "Drag me anywhere"
+  }
+}
